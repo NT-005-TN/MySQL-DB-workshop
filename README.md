@@ -202,37 +202,69 @@
 ## 📁 Структура базы данных
 
 workshop/ # Основная база данных
+
 ├── Client # Таблица клиентов
+
 │ ├── client_id (PK, INT, AUTO_INCREMENT)
+
 │ ├── client_surname (VARCHAR(40))
+
 │ ├── client_name (VARCHAR(40))
+
 │ ├── client_patronymic (VARCHAR(40))
+
 │ ├── client_email (VARCHAR(255))
+
 │ ├── client_phone_num (VARCHAR(30))
+
 │ └── client_permanent_employee (BOOLEAN)
+
 │
+
 ├── Material # Таблица материалов
+
 │ ├── material_id (PK, INT, AUTO_INCREMENT)
+
 │ └── material_type (VARCHAR(20))
+
 │
+
 ├── Product # Таблица изделий
+
 │ ├── product_id (PK, INT, AUTO_INCREMENT)
+
 │ ├── product_weight (DECIMAL(8,3))
+
 │ ├── product_price (DECIMAL(12,2))
+
 │ ├── product_type (VARCHAR(10))
+
 │ └── product_in_stock (INT)
+
 │
+
 ├── MaterialProduct # Связующая таблица
+
 │ ├── materialProduct_id (PK, INT, AUTO_INCREMENT)
+
 │ ├── product_id (FK → Product.product_id)
+
 │ └── material_id (FK → Material.material_id)
+
 │
+
 └── Order # Таблица заказов
+
 ├── order_id (PK, INT, AUTO_INCREMENT)
+
 ├── client_id (FK → Client.client_id)
+
 ├── product_id (FK → Product.product_id)
+
 ├── order_sale (DECIMAL(10,2))
+
 ├── order_discounted_price (DECIMAL(10,2))
+
 └── order_datetime (DATETIME)
 
 ---
